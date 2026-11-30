@@ -57,7 +57,7 @@ await leapwork.step("Double click the \"${teamName}\" folder in Leapwork AI Stud
 // ai-studio-step-id: pwafcg6y00
 await leapwork.step("Click the \"Variables & Secrets\" tab in the Team settings navigation", async () => {
     // Click button "Variables & Secrets"
-    await page.getByRole('button', { name: 'Variables & Secrets' }).click();
+    await page.getByRole('tab', { name: 'Variables & Secrets' }).click();
 }, { action: "click" });
 
 // ai-studio-step-id: pwzk5y2700
@@ -67,9 +67,9 @@ await leapwork.step("Click the Collapse chat button in the chat toolbar", async 
 }, { action: "click"});
 
 // ai-studio-step-id: pwnvgug800
-await leapwork.step("Click the + Add Secret button in the Secrets section", async () => {
-    // Click span
-    await page.getByRole('button', { name: '+ Add Secret' }).click();
+await leapwork.step("Click the Add Secret button in the Secrets section", async () => {
+    // Click button "Add Secret"
+    await page.getByRole('button', { name: 'Add Secret' }).click();
 }, { action: "click" });
 
 // ai-studio-step-id: pw1muna1j0

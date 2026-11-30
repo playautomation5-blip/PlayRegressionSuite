@@ -96,7 +96,7 @@ await leapwork.step(`Double-click the "${teamName}"  folder`, async () => {
 // ai-studio-step-id: pw1oj0pvs0
 await leapwork.step("Click the Test case organization tab in Team settings navigation", async () => {
     // Click button "Test case organization"
-    await page.getByRole('button', { name: 'Test case organization' }).click();
+    await page.getByRole('tab', { name: 'Test case organization' }).click();
 }, { action: "click"});
 
 
