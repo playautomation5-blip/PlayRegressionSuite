@@ -2,7 +2,7 @@ import { leapwork } from "./leapwork";
 
 import { EmailPasswordLogin } from "@assets/Utilities/Email Password Login";
 import { DeleteCreateRenameTeam } from "@assets/Utilities/Delete-Create-Rename Team";
-import { teamName } from "@assets/Utilities/random-team";
+import { RandomTeam as teamName } from "@assets/Utilities/random-team";
 
 leapwork.variables.set("userId", "user_57");
 leapwork.variables.set("teamName", teamName);
@@ -41,13 +41,13 @@ await leapwork.step("Use test case: Delete-Create-Rename Team", async () => {
 // ai-studio-step-id: pw1vatvpz0
 await leapwork.step("Click the Integrations tab in the Team settings navigation", async () => {
     // Click button "Integrations"
-    await page.getByRole('button', { name: 'Integrations' }).click();
-}, { action: "click", relativeXpath: ".//div[2]/div[1]/div/div/nav[@aria-label=\"Team settings navigation\"]/button[2]" });
+    await page.getByRole('tab', { name: 'Integrations' }).click();
+}, { action: "click" });
 
-// ai-studio-step-id: 6iW7jVCK
-await leapwork.step("Click the + New connector button to open the connector form", async () => {
-    // Click span
-    await page.getByRole('button', { name: '+ New connector' }).first().click();
+// ai-studio-step-id: pw9hx15t00
+await leapwork.step("Click the New connector button to open the source control connector form", async () => {
+    // Click button "New connector"
+    await page.getByRole('button', { name: 'New connector' }).first().click();
 }, { action: "click" });
 
 // ai-studio-step-id: AICgXGk6
