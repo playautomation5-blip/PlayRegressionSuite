@@ -144,29 +144,41 @@ await leapwork.step("Switch to tab \"amazon.in\"", async () => {
     });
 }, { action: "switch_tab" });
 
-// ai-studio-step-id: pw10zdtvi0
-await leapwork.step("Click the Continue shopping button on the Amazon.in homepage", async () => {
+// ai-studio-step-id: pw142r2wg0
+await leapwork.step("Click the Continue shopping button on the Amazon page.", async () => {
     // Click button "Continue shopping"
     await page.getByRole('button', { name: 'Continue shopping' }).click();
-}, { action: "click", relativeXpath: ".//form/div/div/span/span/button", continueOnFailure: true });
+}, { action: "click", continueOnFailure: true });
+
+// ai-studio-step-id: pwhog2iv00
+await leapwork.step("Click the Search Amazon.in field on the Amazon.in homepage", async () => {
+    // Click searchbox "Search Amazon.in"
+    await page.getByRole('searchbox', { name: 'Search Amazon.in' }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"twotabsearchtextbox\"]" });
+
+// ai-studio-step-id: pw1d9tkrh0
+await leapwork.step("Click the Amazon.in search box.", async () => {
+    // Click searchbox "Search Amazon.in"
+    await page.getByRole('searchbox', { name: 'Search Amazon.in' }).click();
+}, { action: "click" });
 
 // ai-studio-step-id: pw1t6479j0
 await leapwork.step("Click the Search Amazon.in search box", async () => {
     // Click searchbox "Search Amazon.in"
     await page.getByRole('searchbox', { name: 'Search Amazon.in' }).click();
-}, { action: "click", relativeXpath: "//*[@id=\"twotabsearchtextbox\"]" });
+}, { action: "click"});
 
 // ai-studio-step-id: pw6a873i00
 await leapwork.step(`Fill the Search Amazon.in field with "${lw__search}"`, async () => {
     // Fill searchbox "Search Amazon.in"
     await page.getByRole('searchbox', { name: 'Search Amazon.in' }).fill(String(lw__search));
-}, { action: "input", relativeXpath: "//*[@id=\"twotabsearchtextbox\"]" });
+}, { action: "input" });
 
 // ai-studio-step-id: pw17tp19f0
 await leapwork.step("Click the \"iphone 18 pro\" search suggestion on Amazon", async () => {
     // Click span
     await page.getByRole('button', { name: 'iphone 18 pro' }).click();
-}, { action: "click", relativeXpath: "//*[@id=\"sac-suggestion-row-2-cell-1\"]/div[@aria-label=\"iphone 18 pro\"]/span" });
+}, { action: "click"});
 
 // ai-studio-step-id: pw1s6hu0m0
 await leapwork.step("Switch to tab \"amazon.com\"", async () => {
@@ -193,21 +205,33 @@ await leapwork.step("Switch to tab \"Amazon.in : iphone 18 pro\"", async () => {
     });
 }, { action: "switch_tab" });
 
-// ai-studio-step-id: pw1vv5txm0
-await leapwork.step("Click the \"iPhone 18 Pro (1 TB) - Burgundy\" product link on the Amazon search results page", async () => {
+// ai-studio-step-id: pwqla83p00
+await leapwork.step("Click the “iPhone 18 Pro Max (1 TB) - Black” product listing on Amazon.in", async () => {
     // Click span
-    await page.getByRole('link', { name: 'iPhone 18 Pro (1 TB) - Burgundy', exact: true }).click();
-}, { action: "click", relativeXpath: ".//div/div/div[1]/a/h2[@aria-label=\"iPhone 18 Pro (1 TB) - Burgundy\"]/span" });
+    await page.getByRole('link', { name: 'iPhone 18 Pro Max (1 TB) - Black' }).click();
+}, { action: "click", relativeXpath: ".//div/div/div[1]/a/h2[@aria-label=\"iPhone 18 Pro Max (1 TB) - Black\"]/span" });
 
-// ai-studio-step-id: pw186e3sq0
-await leapwork.step("Switch to tab \"iPhone 18 Pro (1 TB) - Burgundy | 15.93 cm (6.3″) Super Retina XDR Display with ProMotion, A20 Pro Chip, 48MP Fusion Main Camera with Variable Aperture : Amazon.in: Electronics\"", async () => {
+// ai-studio-step-id: pw1tdiehs0
+await leapwork.step("Switch to tab \"www.amazon.in/iPhone-18-Pro-Max-ProMotion/dp/B0HJB5FX6X\"", async () => {
     await leapwork.switchTab({
-      tabKey: "tab_PksOPH2a",
-      title: "iPhone 18 Pro (1 TB) - Burgundy | 15.93 cm (6.3″) Super Retina XDR Display with ProMotion, A20 Pro Chip, 48MP Fusion Main Camera with Variable Aperture : Amazon.in: Electronics",
-      url: "https://www.amazon.in/iPhone-18-Pro-TB-ProMotion/dp/B0HJB696TW/ref=sr_1_1?crid=1VV0YDRDWSO3X&dib=eyJ2IjoiMSJ9.OsB_n8cCh396Usr3CAeP21T0z7TkjYteTntGfBwK-8QJ5sKuNnf8drKzc3BwNSSbnIXleS_GiKKp1Tn_GWuYoI7UvKH_WenlDSDVJINqRALrIK14wGYZ6WTOsqO6MXFFydq4CYw6WXSArlvm2i2X9DkAr5brc0aAirMtHy5BRsphKNGOCtPRwo5inCAlHkMHEO0NwMxdyFuVxa5cZfrtR8WFS2CTONsT2vMn_1AZVhI.cv7fVbDYI9YSo_JjRtzSSDT0PAe0m94j01fH0HzukF8&dib_tag=se&keywords=iphone+18+pro&qid=1795159072&sprefix=iphone%2Caps%2C176&sr=8-1",
-      fromTabKey: "tab_b1sfITXY",
-      toTabKey: "tab_PksOPH2a",
-      switchSequence: 4,
-      openedByTabKey: "tab_b1sfITXY",
+      tabKey: "tab_i0MKzfxJ",
+      title: null,
+      url: "https://www.amazon.in/iPhone-18-Pro-Max-ProMotion/dp/B0HJB5FX6X/ref=sr_1_2?crid=2HKU8E5EQVPE&dib=eyJ2IjoiMSJ9.Yt6E9UuY89gn1-gNSHRVnBviw0jfkVmg45gotkYi1HQP9sqQ8Wop-E0kIVXnifpNL15vDyAzW5WXfBwxLvQMi-H7I-ESknkvF0H6PCMqyM7cpjj9uQssHT2mOk8fIzw3U10zBiaKoa2cGuIC0bYh2EwjcQKkKcti-hSKAc_S-T_zMStKzvJuT2-M1mXfJ-scqbKBbBSWfXEtR386mBKCRi5iJTASsdEsgFUT8m5d8gM.4TUFmc_Cd28X9Gypqycnd_lmpPH8RJewdbe8LyXh_wQ&dib_tag=se&keywords=iphone+18+pro&qid=1796021922&sprefix=iphone%2Caps%2C127&sr=8-2",
+      fromTabKey: "tab_1Zdaf7E2",
+      toTabKey: "tab_i0MKzfxJ",
+      switchSequence: 1,
+      openedByTabKey: "tab_1Zdaf7E2",
+    });
+}, { action: "switch_tab" });
+
+// ai-studio-step-id: pwivpyhn00
+await leapwork.step("Switch to tab \"Leap & Leash Pet Market\"", async () => {
+    await leapwork.switchTab({
+      tabKey: "tab_AchQlZbX",
+      title: "Leap & Leash Pet Market",
+      url: "https://demoapps.leapwork.ai/retail/#products",
+      fromTabKey: "tab_i0MKzfxJ",
+      toTabKey: "tab_AchQlZbX",
+      switchSequence: 2,
     });
 }, { action: "switch_tab" });
