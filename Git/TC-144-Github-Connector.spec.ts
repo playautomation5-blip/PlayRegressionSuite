@@ -41,13 +41,13 @@ await leapwork.step("Use test case: Delete-Create-Rename Team", async () => {
 // ai-studio-step-id: pw1s5gdxy0
 await leapwork.step("Click the Integrations tab in the Team settings navigation", async () => {
     // Click button "Integrations"
-    await page.getByRole('button', { name: 'Integrations' }).click();
-}, { action: "click", relativeXpath: ".//div[2]/div[1]/div/div/nav[@aria-label=\"Team settings navigation\"]/button[2]" });
+    await page.getByRole('tab', { name: 'Integrations' }).click();
+}, { action: "click" });
 
 // ai-studio-step-id: pw1q6hijr0
-await leapwork.step("Click the + New connector button to open the connector form", async () => {
-    // Click span
-    await page.getByRole('button', { name: '+ New connector' }).first().click();
+await leapwork.step("Click the New connector button to open the source control connector form", async () => {
+    // Click button "New connector"
+    await page.getByRole('button', { name: 'New connector' }).first().click();
 }, { action: "click" });
 
 // ai-studio-step-id: pw1q7p1880
