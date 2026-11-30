@@ -100,10 +100,17 @@ await leapwork.step("Validate the Leapwork Play page shows the `Create new in ${
 
 // Validate the Write role: 
 
-// ai-studio-step-id: pwoihgh200
-await leapwork.step("Select \"Write\" from AdministratorWriteRead", async () => {
-    await page.locator('.team-member-row').filter({ hasText: 'mofica1084@drtall.com' }).getByRole('combobox').first().selectOption({ label: "Write" });
-}, { action: "click" });
+// ai-studio-step-id: pw1l2kuh80
+await leapwork.step("Click the Administrator dropdown menu", async () => {
+    // Click combobox
+    await page.getByText('Administrator').first().click();
+}, { action: "click", relativeXpath: ".//div[1]/div[1]/div[2]/div[2]/div/button[1]" });
+
+// ai-studio-step-id: pw1570xcv0
+await leapwork.step("Click the Write permission option in the Team Members settings.", async () => {
+    // Click option "Write"
+    await page.getByRole('option', { name: 'Write' }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"fluent-option_r_f_\"]" });
 
 // await leapwork.step("Click the Write option in the permissions menu", async () => {
 //     // Click div
@@ -153,10 +160,17 @@ await leapwork.step("Double click the team item in the Leapwork Play explorer", 
 
 // Validate the Read role:
 
-// ai-studio-step-id: pw1y5ejcl0
-await leapwork.step("Select \"Read\" from AdministratorWriteRead", async () => {
-    await page.locator('.team-member-row').filter({ hasText: 'mofica1084@drtall.com' }).getByRole('combobox').first().selectOption({ label: "Read" });
-}, { action: "click" });
+// ai-studio-step-id: pw1xgzh950
+await leapwork.step("Click the Write dropdown button", async () => {
+    // Click combobox
+    await page.locator('#root').getByText('Write').click();
+}, { action: "click", relativeXpath: ".//div[1]/div[1]/div[3]/div[2]/div/button[1]" });
+
+// ai-studio-step-id: pw1avo4q20
+await leapwork.step("Click the Read option in the team member role dropdown", async () => {
+    // Click option "Read"
+    await page.getByRole('option', { name: 'Read' }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"fluent-option_r_g_\"]" });
 
 // ai-studio-step-id: pw16n5a6k0
 await leapwork.step("Click the monanig245@drtall.com (Personal) account menu button", async () => {
