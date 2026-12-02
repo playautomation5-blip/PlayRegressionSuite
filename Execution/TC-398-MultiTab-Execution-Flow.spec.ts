@@ -148,7 +148,7 @@ await leapwork.step("Switch to tab \"amazon.in\"", async () => {
 await leapwork.step("Click the Continue shopping button on the Amazon page.", async () => {
     // Click button "Continue shopping"
     await page.getByRole('button', { name: 'Continue shopping' }).click();
-}, { action: "click", continueOnFailure: true });
+}, { action: "click", continueOnFailure: true, timeoutMs: 10000 });
 
 // ai-studio-step-id: pwhog2iv00
 await leapwork.step("Click the Search Amazon.in field on the Amazon.in homepage", async () => {
@@ -174,11 +174,30 @@ await leapwork.step(`Fill the Search Amazon.in field with "${lw__search}"`, asyn
     await page.getByRole('searchbox', { name: 'Search Amazon.in' }).fill(String(lw__search));
 }, { action: "input" });
 
-// ai-studio-step-id: pw17tp19f0
-await leapwork.step("Click the \"iphone 18 pro\" search suggestion on Amazon", async () => {
+// ai-studio-step-id: pwacq9yr00
+await leapwork.step("Click the “18 pro” suggestion for “iphone 18 pro” in Amazon’s search bar", async () => {
     // Click span
-    await page.getByRole('button', { name: 'iphone 18 pro' }).click();
-}, { action: "click"});
+    await page.getByRole('button', { name: 'iphone 18 pro', exact: true }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"sac-suggestion-row-1-cell-1\"]/div[@aria-label=\"iphone 18 pro\"]/span" });
+
+// ai-studio-step-id: pw17bsh7c0
+await leapwork.step("Click the iPhone 18 Pro Max (1 TB) - Black product link", async () => {
+    // Click span
+    await page.getByRole('link', { name: 'iPhone 18 Pro Max (1 TB) -' }).click();
+}, { action: "click", relativeXpath: ".//div/div/div[1]/a/h2[@aria-label=\"iPhone 18 Pro Max (1 TB) - Black\"]/span" });
+
+// ai-studio-step-id: pw1t40wgg0
+await leapwork.step("Switch to tab \"iPhone 18 Pro Max (1 TB) - Black | 17.42 cm (6.9″) Super Retina XDR Display with ProMotion, A20 Pro Chip, 48MP Fusion Main Camera with Variable Aperture : Amazon.in: Electronics\"", async () => {
+    await leapwork.switchTab({
+      tabKey: "tab_hkkZp1Qd",
+      title: "iPhone 18 Pro Max (1 TB) - Black | 17.42 cm (6.9″) Super Retina XDR Display with ProMotion, A20 Pro Chip, 48MP Fusion Main Camera with Variable Aperture : Amazon.in: Electronics",
+      url: "https://www.amazon.in/iPhone-18-Pro-Max-ProMotion/dp/B0HJB5FX6X/ref=sr_1_4?crid=P3FBANA9FVOR&dib=eyJ2IjoiMSJ9.OsB_n8cCh396Usr3CAeP2yTWcXcVnZkaFwWeMOFq3-4wN20xSn1_fLF6dMv92pZ5D0LIn0Ju-1-oYqNwL0raHI3yk0P8g8XjyoYCrUSkDK1X_zQ0Phsms56G6XhyXI9zvPHyhTkJ-dSTCVwKnX1qRkwjcQKkKcti-hSKAc_S-T-BLtb_VS-qTZDb9NF7nRevwZwAuO5Bm97DLVL0plnXaAO1Fj6rFFPgR7f59WM1MRo.KRk2RfNzqQFUIWdkNBVZtemqOgcGhdS4tivZacp-IfY&dib_tag=se&keywords=iphone+18+pro&qid=1796187924&sprefix=iphone%2Caps%2C250&sr=8-4",
+      fromTabKey: "tab_vULJGJ4z",
+      toTabKey: "tab_hkkZp1Qd",
+      switchSequence: 1,
+      openedByTabKey: "tab_vULJGJ4z",
+    });
+}, { action: "switch_tab" });
 
 // ai-studio-step-id: pw1s6hu0m0
 await leapwork.step("Switch to tab \"amazon.com\"", async () => {
