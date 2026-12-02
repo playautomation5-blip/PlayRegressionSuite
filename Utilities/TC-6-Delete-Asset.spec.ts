@@ -17,6 +17,6 @@ await leapwork.step("Click the Delete button in the menu item", async () => {
 
 // ai-studio-step-id: pwmiw4cy00
 await leapwork.step("Click the Delete button", async () => {
-    const deleteButton = page.getByRole('button', { name: 'Delete', exact: true });
+    const deleteButton = page.getByRole('button', { name: /^Delete(\s.+)?$/ });
     await deleteButton.click({ force: true });
 });
