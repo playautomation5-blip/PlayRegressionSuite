@@ -115,11 +115,11 @@ await leapwork.step("Click the + Add connection button in the Connections sectio
     await page.getByRole('button', { name: 'Add connection' }).click();
 }, { action: "click" });
 
-// ai-studio-step-id: pw1ubfyzu0
-await leapwork.step("Click the Connection name field in the Salesforce connection dialog", async () => {
+// ai-studio-step-id: pw19gfg7h0
+await leapwork.step("Click the Connection name field in the Connect Salesforce dialog", async () => {
     // Click textbox "Connection name"
     await page.getByRole('textbox', { name: 'Connection name' }).click();
-}, { action: "click" });
+}, { action: "click"});
 
 // ai-studio-step-id: pw1dfrmv70
 await leapwork.step(`Fill the Connection name field with "${lw__connectionName}"`, async () => {
@@ -128,10 +128,16 @@ await leapwork.step(`Fill the Connection name field with "${lw__connectionName}"
 }, { action: "input" });
 
 // ai-studio-step-id: pw1bjey680
-await leapwork.step("Select \"Sandbox\" from Salesforce environment", async () => {
+await leapwork.step("Click the Salesforce environment dropdown showing \"Production\"", async () => {
     // Click combobox "Salesforce environment"
-    await page.getByLabel('Salesforce environment').selectOption({ label: "Sandbox" });
-}, { action: "click" });
+    await page.getByRole('combobox', { name: 'Salesforce environment' }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"salesforce-login-type\"]" });
+
+// ai-studio-step-id: pw1xudo1k0
+await leapwork.step("Click the Salesforce environment dropdown and select Sandbox", async () => {
+    // Click option "Sandbox"
+    await page.getByRole('option', { name: 'Sandbox' }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"fluent-option_r_g_\"]" });
 
 // ai-studio-step-id: pw19g2ruj0
 await leapwork.step("Click Continue to Salesforce in the Salesforce authentication modal", async () => {
