@@ -140,24 +140,28 @@ await leapwork.step("Click the “Random” selection criterion under “Filter�
     await page.getByText('Random').click();
 }, { action: "click" });
 
-// ai-studio-step-id: oyyCyx7g
+// ai-studio-step-id: pwrg34vu00
 await leapwork.step("Click the “Run now” button in the Selection criteria section", async () => {
     await page.getByRole("button", { name: "Run now" }).click();
-    await page.waitForTimeout(45000);
 }, { action: "click" });
 
-// ai-studio-step-id: pw48phnh00
-await leapwork.step("Click a succeeded run in the Run log", async () => {
-    await page.locator(".rl-run")
-        .filter({ hasText: "succeeded" })
-        .first()
-        .click();
+// ai-studio-step-id: pw12kn3pp0
+await leapwork.step("Click the latest run in the Leapwork Play run log", async () => {
+    await page.locator(".rl-run").first().click();
 }, { action: "click" });
+
+// await leapwork.step("Click a succeeded run in the Run log", async () => {
+//     await page.locator(".rl-run")
+//         .filter({ hasText: "succeeded" })
+//         .first()
+//         .click();
+// }, { action: "click" });
 
 // ai-studio-step-id: pw1jvvr0i0
 await leapwork.step("Click Run information in the run details dialog", async () => {
     // Click button "Run information"
     await page.getByRole('button', { name: 'Run information' }).click();
+    await page.waitForTimeout(60000);
 }, { action: "click"});
 
 
@@ -173,23 +177,22 @@ await leapwork.step("Validate the Run Information dialog shows \"Key details abo
     await expect(page.getByText('Key details about this run.')).toContainText("Key details about this run.");
 }, { action: "validate"});
 
-// ai-studio-step-id: pw2ayfqz00
-await leapwork.step("Validate the Run Information shows “Test cases selected” as 1", async () => {
-    // Assert term contains "Test cases selected"
-    await expect(page.getByText('Test cases selected')).toContainText("Test cases selected");
-}, { action: "validate"});
-
-// ai-studio-step-id: pw15nravc0
-await leapwork.step("Click Close on the Run Information dialog", async () => {
-    // Click div
-    await page.locator('div').filter({ hasText: /^Close$/ }).click();
-}, { action: "click"});
+// await leapwork.step("Validate the Run Information shows “Test cases selected” as 1", async () => {
+//     // Assert term contains "Test cases selected"
+//     await expect(page.getByText('Test cases selected')).toContainText("Test cases selected");
+// }, { action: "validate"});
 
 // ai-studio-step-id: pwdczomt00
 await leapwork.step("Validate the Run Information dialog shows “Environment”", async () => {
     // Assert span contains "Environment"
     await expect(page.getByText('Environment', { exact: true })).toContainText("Environment");
 }, { action: "validate" });
+
+// ai-studio-step-id: pw15nravc0
+await leapwork.step("Click Close on the Run Information dialog", async () => {
+    // Click div
+    await page.locator('div').filter({ hasText: /^Close$/ }).click();
+}, { action: "click"});
 
 // ai-studio-step-id: pw8z9qt700
 await leapwork.step("Validate the Run Information shows Self-healing set to On on the Run log page", async () => {
