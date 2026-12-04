@@ -1,5 +1,5 @@
 import { leapwork } from "./leapwork";
-
+import { RandomTeam, teamName, password } from "@assets/Utilities/random-team";
 // Import files here as well for reference, otherwise you will get file not found error
 leapwork.files.path('FL-11');
 
@@ -19,10 +19,7 @@ const fileId = leapwork.variables.get("fileId") as string;
 
 // ai-studio-step-id: pw1nwspgg0
 await leapwork.step(`Click the "${teamName}" team in the Explorer`, async () => {
-  const teamLocator = page
-    .locator('.explorer-list')
-    .getByText(teamName, { exact: true });
-
+  const teamLocator = page.locator('.explorer-list').getByText(teamName, { exact: true });
   await teamLocator.click({ force: true });
 }, { action: "click" });
 
