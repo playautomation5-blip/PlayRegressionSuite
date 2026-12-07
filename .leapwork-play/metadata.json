@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-26T08:22:30.199Z",
+  "generatedAt": "2026-12-07T11:39:01.226Z",
   "repo": {
     "connectorId": 352,
     "repoSlug": "playautomation5-blip/PlayRegressionSuite",
@@ -168,6 +168,13 @@
           "name": "Copy Paste",
           "kind": "test-case",
           "repoPath": "Context menu/TC-252-Copy-Paste.spec.ts"
+        },
+        {
+          "assetId": 66824,
+          "displayId": "TC-410",
+          "name": "File usage",
+          "kind": "test-case",
+          "repoPath": "Context menu/TC-410-File-usage.spec.ts"
         }
       ]
     },
@@ -1453,6 +1460,14 @@
       "displayId": "TC-331",
       "name": "Context menu of a step",
       "repoPath": "Context menu/TC-331-Context-menu-of-a-step.spec.ts",
+      "parentAssetId": 25768
+    },
+    {
+      "assetId": 66824,
+      "assetKind": "test-case",
+      "displayId": "TC-410",
+      "name": "File usage",
+      "repoPath": "Context menu/TC-410-File-usage.spec.ts",
       "parentAssetId": 25768
     },
     {
