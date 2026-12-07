@@ -80,6 +80,8 @@ export const microsoftUsers = {
     "user_65": "koyicar122@digeros.com", // TC-337 Timeout
     "user_69": "yagibov436@micropaste.com", // TC-184 Self heal variables
     "user_70": "gibig37431@micropaste.com", // TC-46 LLM chat working
+    "user_62":"kixona1041@kranove.com",
+    "user_64":"samamot916@bonuscable.com",
     "user_66": "test-play-66@outlook.com", // TC-197 Excel file upload
     "user_72": "pepito4562@playfine.com", //TC-203 Enable LLM Over Native Recorder
     "user_73": "hdh5@usako.net",
@@ -87,7 +89,8 @@ export const microsoftUsers = {
     "user_75" : "relosoc548@artegin.com", // 214 (Dont Use It !!)
     "user_60" : "cihik75598@kranove.com", //Salesforce connector and passkey
     "user_78": "geyiki3365@dvdee.com", // ADO import
-    "user_79": "papisan914@afronewz.com" // Mission control
+    "user_79": "papisan914@afronewz.com", // Mission control
+    "user_80": "lahofiv314@lazago.com"
 }
 
 export const passwords = {
