@@ -1,9 +1,7 @@
 import { leapwork } from "./leapwork";
 
 import { EmailPasswordLogin } from "@assets/Utilities/Email Password Login";
-import { CreateNewTeam } from "@assets/Utilities/Create New Team";
 import { CreateNewAsset } from "@assets/Utilities/Create New Asset";
-import { RenameTeam } from "@assets/Utilities/Rename Team";
 import { DeleteCreateRenameTeam } from "@assets/Utilities/Delete-Create-Rename Team";
 
 leapwork.configuration({
@@ -51,20 +49,39 @@ await leapwork.step("Click the Collapse chat button in the Leapwork Play interfa
     await page.getByRole('button', { name: 'Collapse chat' }).click();
 }, { action: "click", continueOnFailure: true, enableSelfHeal: false, timeoutMs: 5000 });
 
-// ai-studio-step-id: pwg3x6mx00
-await leapwork.step("Click the Recording adapter dropdown and select “Use team adapter / built-in default”", async () => {
-    // Click span
-    await page.getByRole('combobox', { name: 'Recording adapter' }).click();
-}, { action: "click", relativeXpath: ".//div[2]/div/div[2]/div/button[@aria-label=\"Recording adapter\"]/span[1]" });
+// ai-studio-step-id: pw17a6q1n0
+await leapwork.step("Click the Connect button to establish a remote browser session with Google Chromium", async () => {
+    // Click button "Connect"
+    await page.getByRole('button', { name: 'Connect' }).click();
+}, { action: "click", relativeXpath: ".//div[2]/div[1]/div[1]/div[1]/div[3]/button" });
 
-// ai-studio-step-id: pw1amzt800
-await leapwork.step("Click the Recording adapter dropdown and select External adapter (TS-1)", async () => {
-    // Click span
-    await page.getByText('External adapter (TS-1)').click();
-}, { action: "click", relativeXpath: "//*[@id=\"fluent-option_r_f_\"]/span[2]" });
+// ai-studio-step-id: pw6s50f400
+await leapwork.step("Click the Record button to start recording the test case", async () => {
+    // Click button "Record"
+    await page.getByRole('button', { name: 'Record', exact: true }).click();
+}, { action: "click", relativeXpath: ".//div[2]/div[1]/div[1]/div/div/button[@aria-label=\"Record\"]" });
 
-// ai-studio-step-id: pwr77lrt00
-await leapwork.step("Validate the Recording adapter on Leapwork Play shows \"External adapter (TS-1)\"", async () => {
-    // Assert span contains "External adapter (TS-1)"
-    await expect(page.getByRole('combobox', { name: 'Recording adapter' })).toContainText("External adapter (TS-1)");
-}, { action: "validate", relativeXpath: ".//div[2]/div/div[2]/div/button[@aria-label=\"Recording adapter\"]/span[1]" });
+// ai-studio-step-id: pw12hhux10
+await leapwork.step("Click the \"Select recording adapter\" button showing \"Built-in adapter\" in the browser toolbar", async () => {
+    // Click button "Select recording adapter"
+    await page.getByRole('button', { name: 'Select recording adapter' }).click();
+}, { action: "click", relativeXpath: ".//div[1]/div[2]/div[1]/div[3]/div/button[@aria-label=\"Select recording adapter\"]" });
+
+// ai-studio-step-id: pw1bk4i980
+await leapwork.step("Click the External adapter (TS-1) option in the recording adapter menu", async () => {
+    // Click span
+    await page.getByRole('button', { name: 'External adapter (TS-1)' }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"remote-browser-adapter-menu\"]/button[4]/span" });
+
+// ai-studio-step-id: pw1qa4ikz0
+await leapwork.step("Validate the recording adapter selector shows 'Built-in adapter' on the Leapwork Play page", async () => {
+    // Assert span contains "Built-in adapter"
+    await expect(page.getByRole('button', { name: 'Select recording adapter' })).toContainText("Built-in adapter");
+}, { action: "validate", relativeXpath: ".//div[2]/div[1]/div[3]/div/button[@aria-label=\"Select recording adapter\"]/span", enableXpath: false });
+
+// Warning: Do not delete this step. It is linked to the validate step above.
+// await leapwork.step("Get value from Built-in adapter", async () => {
+//     // Get value from span
+//     const lw_value = (await page.getByRole('button', { name: 'Select recording adapter' }).textContent())?.trim() ?? '';
+//     leapwork.variables.set("lw_builtInAdapter", lw_value, leapwork.storage.LOCAL);
+// }, { action: "get_value", enableXpath: false, relativeXpath: ".//div[2]/div[1]/div[3]/div/button[@aria-label=\"Select recording adapter\"]/span" });
