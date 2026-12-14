@@ -43,6 +43,12 @@ await leapwork.step("Double Click on New team", async () => {
     await page.getByText('New team').dblclick();
 }, { action: "click", continueOnFailure: true });
 
+// ai-studio-step-id: pw1ge9i7l0
+await leapwork.step("Double-click the \"New team\" item in the Leapwork Play explorer.", async () => {
+    // Double-click "New team"
+    await page.getByText('New team').first().dblclick();
+}, { action: "dblclick", relativeXpath: ".//div[2]/div[2]/div[2]/div[1]/div/span[3]" });
+
 // ai-studio-step-id: pwzxyp9200
 await leapwork.step("Click the + Add Environment button in the Environments section", async () => {
     // Click span
@@ -120,6 +126,30 @@ await page.keyboard.press(process.platform === "darwin" ? "Meta+V" : "Control+V"
 
 }, { action: "click" });
 
+// ai-studio-step-id: pw1dhykvv0
+await leapwork.step("Double Click New team", async () => {
+    // Click "New team"
+    await page.locator('div.explorer-item[title="New team"]').dblclick();
+}, { action: "click" });
+
+// ai-studio-step-id: pwyoz8wa00
+await leapwork.step("Click the Advanced settings tab in Team settings navigation", async () => {
+    // Click tab "Advanced settings"
+    await page.getByRole('tab', { name: 'Advanced settings' }).click();
+}, { action: "click", relativeXpath: ".//div[2]/div[1]/div/div/nav[@aria-label=\"Team settings navigation\"]/button[5]" });
+
+// ai-studio-step-id: pwt5yjl900
+await leapwork.step("Click the Team adapter dropdown showing “Built-in adapter”", async () => {
+    // Click combobox "Team adapter"
+    await page.getByRole('combobox', { name: 'Team adapter' }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"team-recording-adapter-select\"]" });
+
+// ai-studio-step-id: pwxtfp9000
+await leapwork.step("Click the Team adapter dropdown and select “New recording adapter (TS-1)”", async () => {
+    // Click option "New recording adapter (TS-1)"
+    await page.getByRole('option', { name: 'New recording adapter (TS-1)' }).click();
+}, { action: "click", relativeXpath: "//*[@id=\"fluent-option_r_12_\"]" });
+
 // ai-studio-step-id: pw10n7v850
 await leapwork.step("Click New team", async () => {
     // Click "New team"
@@ -137,19 +167,6 @@ await leapwork.step("Click New test case in the Leapwork Play context menu", asy
     // Click div
     await page.getByText('New test case').click();
 }, { action: "click" });
-
-// ai-studio-step-id: pwo8q7lg00
-await leapwork.step("Click the Recording adapter dropdown", async () => {
-    // Click span
-    await page.getByRole('combobox', { name: 'Recording adapter' }).click();
-}, { action: "click", relativeXpath: ".//div[2]/div/div[2]/div/button[@aria-label=\"Recording adapter\"]/span[1]" });
-
-// ai-studio-step-id: pwqzoq7h00
-await leapwork.step("Click the Recording adapter dropdown and select “New recording adapter (TS-1)”", async () => {
-    // Click span
-    await page.getByRole('option', { name: 'New recording adapter (TS-1)' }).click();
-}, { action: "click", relativeXpath: "//*[@id=\"fluent-option_r_i_\"]/span[2]" });
-
 
 // ai-studio-step-id: pw1spedvo0
 await leapwork.step("Click the Connect button to connect to the Google Chromium browser", async () => {
