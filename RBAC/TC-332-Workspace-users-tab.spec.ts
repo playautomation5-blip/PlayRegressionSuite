@@ -58,10 +58,10 @@ await leapwork.step("Validate the Leapwork Play settings page shows “User Work
 }, { action: "validate", relativeXpath: ".//div/div/div/div[2]/div[2]/div[1]" });
 
 // ai-studio-step-id: pw3j3w8900
-await leapwork.step("Click the + Invite button in the Users section", async () => {
-    // Click span
-    await page.getByRole('button', { name: '+ Invite' }).click();
-}, { action: "click", relativeXpath: ".//div/div[2]/div[1]/div[2]/button/span" });
+await leapwork.step("Click the Invite button on the workspace Users settings page", async () => {
+    // Click button "Invite"
+    await page.getByRole('button', { name: 'Invite', exact: true }).click();
+}, { action: "click", relativeXpath: ".//div/div/div/div[1]/div[2]/button" });
 
 // ai-studio-step-id: pw14x4qs20
 await leapwork.step("Click the Email address field in the workspace invitation form", async () => {
