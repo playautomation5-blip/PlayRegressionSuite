@@ -6,6 +6,9 @@ const lw__searchForProductsBrandsAndMore = leapwork.variables.get("searchForProd
 leapwork.variables.set("search", "iphone", leapwork.storage.LOCAL);
 const lw__search = leapwork.variables.get("search", leapwork.storage.LOCAL) as string;
 
+leapwork.variables.set("searchForProductsBrandsAndMore2", "iphone 17 pro", leapwork.storage.LOCAL);
+const lw__searchForProductsBrandsAndMore2 = leapwork.variables.get("searchForProductsBrandsAndMore2", leapwork.storage.LOCAL) as string;
+
 leapwork.configuration({
   timeoutMs: Number(
     leapwork.team.settings.get("timeoutMs")
@@ -106,7 +109,7 @@ await leapwork.step("Switch to tab \"automateNow | The Best FREE Software Online
 await leapwork.step("Click the Close button on the dialog overlay", async () => {
     // Click button "Close"
     await page.getByRole('button', { name: 'Close' }).click();
-}, { action: "click", relativeXpath: "//*[@id=\"body\"]/div[4]/div[2]/div[@aria-label=\"automateNow asks for your consent to use your personal data to:\"]/div[1]/button[@aria-label=\"Close\"]" });
+}, { action: "click", relativeXpath: "//*[@id=\"body\"]/div[4]/div[2]/div[@aria-label=\"automateNow asks for your consent to use your personal data to:\"]/div[1]/button[@aria-label=\"Close\"]", continueOnFailure: true });
 
 // ai-studio-step-id: pw2ii70t00
 await leapwork.step("Switch to tab \"Window Operations | Practice Automation\"", async () => {
@@ -170,11 +173,17 @@ await leapwork.step(`Fill the product search field with “${lw__searchForProduc
     await page.getByRole('textbox', { name: 'Search for Products, Brands' }).fill(String(lw__searchForProductsBrandsAndMore));
 }, { action: "input", relativeXpath: ".//div[1]/div[1]/form/div/div/input[@name=\"q\"]" });
 
-// ai-studio-step-id: pwmxemxw00
-await leapwork.step("Click the “iphone 17 pro” suggestion under Mobiles in the search dropdown", async () => {
-    // Click div
-    await page.getByRole('link', { name: 'iphone 17 pro in Mobiles' }).click();
-}, { action: "click", relativeXpath: ".//form/ul/li[1]/div/a/div[2]" });
+// ai-studio-step-id: pwsueleq00
+await leapwork.step(`Fill the product search field with “${lw__searchForProductsBrandsAndMore2}”`, async () => {
+    // Fill textbox "Search for Products, Brands and More"
+    await page.getByRole('textbox', { name: 'Search for Products, Brands' }).fill(String(lw__searchForProductsBrandsAndMore2));
+}, { action: "input", relativeXpath: ".//div[1]/div[1]/form/div/div/input[@name=\"q\"]" });
+
+// ai-studio-step-id: pw1cgvi9l0
+await leapwork.step("Press Enter on the Flipkart page", async () => {
+    // Press Enter on element
+    await page.keyboard.press("Enter");
+}, { action: "keydown" });
 
 // ai-studio-step-id: pw8sy2m300
 await leapwork.step("Click the Apple iPhone 17 Pro (Deep Blue, 256 GB) product listing", async () => {
