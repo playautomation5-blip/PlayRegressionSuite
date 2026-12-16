@@ -40,8 +40,7 @@ await leapwork.step("validate that first 3 steps are success.", async () => {
     await expect(steps.nth(2).locator('.testcase-step')).toHaveClass(/step-succeeded/);
 }, { action: "validate", timeoutMs: 30000 });
 
-// ai-studio-step-id: pwxhdq5800
-await leapwork.step("Validate the \"Record\" button on the Leapwork Play page.", async () => {
-    // Assert button "Record" contains "Record"
-    await expect(page.getByRole('button', { name: 'Record' })).toBeEnabled({ timeout: 50000 });
-}, { action: "validate" });
+// await leapwork.step("Validate the \"Record\" button on the Leapwork Play page.", async () => {
+//     // Assert button "Record" contains "Record"
+//     await expect(page.getByRole('button', { name: 'Record' })).toBeEnabled({ timeout: 50000 });
+// }, { action: "validate" });

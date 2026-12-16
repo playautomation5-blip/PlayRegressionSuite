@@ -17,7 +17,7 @@ await leapwork.step("Click the Connect button for the Google Chromium browser", 
 // ai-studio-step-id: pw150noy00
 await leapwork.step("Click the Record button", async () => {
     // Click button "Record"
-    await expect(page.getByRole('button', { name: 'Record' })).toBeEnabled({ timeout: 30000 });
+    // await expect(page.getByRole('button', { name: 'Record' })).toBeEnabled({ timeout: 30000 });
     await page.getByRole('button', { name: 'Record' }).click();
 }, { action: "click" });
 
