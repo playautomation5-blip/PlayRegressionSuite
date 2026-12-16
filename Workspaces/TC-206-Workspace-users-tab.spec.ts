@@ -56,11 +56,11 @@ await leapwork.step("Validate the Leapwork Play settings page shows “User Work
     await expect(page.getByText('UserWorkspace roleTeams &')).toContainText("UserWorkspace roleTeams & RolesDate added");
 }, { action: "validate", relativeXpath: ".//div/div/div/div[2]/div[2]/div[1]" });
 
-// ai-studio-step-id: pw3j3w8900
-await leapwork.step("Click the + Invite button in the Users section", async () => {
-    // Click span
-    await page.getByRole('button', { name: '+ Invite' }).click();
-}, { action: "click", relativeXpath: ".//div/div[2]/div[1]/div[2]/button/span" });
+// ai-studio-step-id: pw1tkuscm0
+await leapwork.step("Click the Invite button on the workspace Users settings page", async () => {
+    // Click button "Invite"
+    await page.getByRole('button', { name: 'Invite', exact: true }).click();
+}, { action: "click", relativeXpath: ".//div/div/div/div[1]/div[2]/button" });
 
 // ai-studio-step-id: pw14x4qs20
 await leapwork.step("Click the Email address field in the workspace invitation form", async () => {
@@ -117,10 +117,10 @@ await leapwork.step("Click the Done button in the workspace invitation dialog", 
 }, { action: "click", relativeXpath: ".//div[2]/div[3]/div/div[3]/div/button" });
 
 // ai-studio-step-id: pw1uw9yuc0
-await leapwork.step("Click the + Invite button in the Users section", async () => {
-    // Click button "+ Invite"
-    await page.getByRole('button', { name: '+ Invite' }).click();
-}, { action: "click", relativeXpath: ".//div/div/div[2]/div[1]/div[2]/button" });
+await leapwork.step("Click the Invite button on the workspace Users settings page", async () => {
+    // Click button "Invite"
+    await page.getByRole('button', { name: 'Invite', exact: true }).click();
+}, { action: "click", relativeXpath: ".//div/div/div/div[1]/div[2]/button" });
 
 // ai-studio-step-id: pw1t8g3wf0
 await leapwork.step(`Fill the Email address field with "${lw__nameCompanyCom2}"`, async () => {
