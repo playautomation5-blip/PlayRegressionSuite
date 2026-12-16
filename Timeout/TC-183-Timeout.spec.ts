@@ -33,6 +33,22 @@ await leapwork.step(`click the My Team folder on the Leapwork AI Studio page`, a
     await regression.click({force: true });
 },{ action: "click"});
 
+// ai-studio-step-id: pwybz2ca00
+await leapwork.step(`Delete all the existing runlists`, async () => {
+    const runlists = page.locator('.explorer-list .explorer-item:has(> .explorer-item-name:text-is("New runlist"))');
+
+    for (let count = await runlists.count(); count > 0; count = await runlists.count()) {
+        const item = runlists.first();
+        await item.click({ button: 'right', force: true });
+        await page.getByRole('menuitem', { name: 'Delete', exact: true }).click();
+
+        const confirmDelete = page.getByRole('button', { name: 'Delete', exact: true });
+        if (await confirmDelete.isVisible().catch(() => false)) {
+            await confirmDelete.click();
+        }
+    }
+},{ action: "delete"});
+
 // ai-studio-step-id: pwxs5eb800
 await leapwork.step("Click Create new in the asset menu", async () => {   
     const createNewButton = page.getByRole('button', { name: `Create new in My Team`, exact: true });
@@ -84,5 +100,5 @@ await leapwork.step("Click the Delete option for the “New runlist” runlist",
 // ai-studio-step-id: pwl35rm400
 await leapwork.step("Click Delete to confirm deleting the “New runlist” runlist", async () => {
     // Click button "Delete"
-    await page.getByRole('button', { name: 'Delete' }).click();
+    await page.getByRole('button', { name: 'Delete', exact: true }).click();
 }, { action: "click" });
