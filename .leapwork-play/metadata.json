@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T11:38:22.079Z",
+  "generatedAt": "2026-12-16T06:09:11.885Z",
   "repo": {
     "connectorId": 76,
     "repoSlug": "playautomation5-blip/PlayRegressionSuite",
@@ -263,11 +263,11 @@
       "kind": "folder",
       "children": [
         {
-          "assetId": 25930,
-          "displayId": "TC-273",
+          "assetId": 26678,
+          "displayId": "TC-276",
           "name": "MultiTab Execution Flow",
           "kind": "test-case",
-          "repoPath": "Execution/TC-273-MultiTab-Execution-Flow.spec.ts"
+          "repoPath": "Execution/TC-276-MultiTab-Execution-Flow.spec.ts"
         },
         {
           "assetId": 12901,
@@ -1669,11 +1669,11 @@
       "parentAssetId": 12676
     },
     {
-      "assetId": 25930,
+      "assetId": 26678,
       "assetKind": "test-case",
-      "displayId": "TC-273",
+      "displayId": "TC-276",
       "name": "MultiTab Execution Flow",
-      "repoPath": "Execution/TC-273-MultiTab-Execution-Flow.spec.ts",
+      "repoPath": "Execution/TC-276-MultiTab-Execution-Flow.spec.ts",
       "parentAssetId": 12676
     },
     {
