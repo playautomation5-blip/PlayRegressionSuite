@@ -4,6 +4,7 @@ import { MicrosoftLogin } from "@assets/Utilities/Microsoft Login";
 import { DeleteCreateRenameTeam } from "@assets/Utilities/Delete-Create-Rename Team";
 import { ImportTestsOrPlaywright } from "@assets/Utilities/Import Tests or Playwright";
 import { RandomTeam, teamName } from "@assets/Utilities/random-team";
+import { EmailPasswordLogin } from "@assets/Utilities/Email Password Login";
 
 leapwork.configuration({
   timeoutMs: Number(
@@ -28,21 +29,14 @@ leapwork.variables.set("testCasesNames", [testCaseName]);
 leapwork.variables.set("importType", "tests");
 
 // ai-studio-step-id: pw1vs03ju0
-await leapwork.step("Use test case: Microsoft Login", async () => {
-    return await MicrosoftLogin();
+await leapwork.step("Use test case: Email Password Login", async () => {
+    return await EmailPasswordLogin();
 }, { action: "asset_reference", linkedAssetType: "test-case" });
 
 // ai-studio-step-id: pwyrpbaz00
 await leapwork.step("Use test case: Delete-Create-Rename Team", async () => {
     return await DeleteCreateRenameTeam();
 }, { action: "asset_reference", linkedAssetType: "test-case" });
-
-// ai-studio-step-id: pwxzhpko00
-await leapwork.step("Click the Run button to execute the Microsoft Login test case", async () => {
-    // Click button "Run"
-    await page.getByRole('button', { name: 'Run' }).click();
-    
-}, { action: "click", relativeXpath: ".//div[2]/div[1]/div[1]/div/div/button[@aria-label=\"Run\"]", timeoutMs: 30000 });
 
 // ai-studio-step-id: pw1vxgtlu0
 await leapwork.step("Use test case: Import Tests or Playwright", async () => {
@@ -55,6 +49,13 @@ await leapwork.step("Click the Connect button for the Google Chromium browserത
     await page.getByRole('button', { name: 'Connect' }).click();
 }, { action: "click", relativeXpath: ".//div[1]/div[2]/div[1]/div[1]/div[3]/button" });
 
+// ai-studio-step-id: pwlshrbu00
+await leapwork.step("Click the Run button to execute the Microsoft Login test case", async () => {
+    // Click button "Run"
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
+    
+}, { action: "click", relativeXpath: ".//div[2]/div[1]/div[1]/div/div/button[@aria-label=\"Run\"]", timeoutMs: 30000 });
+
 // ai-studio-step-id: pw1dewdi70
 await leapwork.step("Validate the failure status of 4th step", async () => {
     // Assert div contains "Cannot read properties of undefined (reading 'startsWith')"
@@ -66,7 +67,7 @@ await leapwork.step("Validate the failure status of 4th step", async () => {
 // ai-studio-step-id: pw1ciil360
 await leapwork.step("Click the Record button", async () => {
     // Click button "Record"
-    await page.getByRole('button', { name: 'Record' }).click();
+    await page.getByRole('button', { name: 'Record', exact: true }).click();
 }, { action: "click", relativeXpath: ".//div[2]/div[1]/div[1]/div/div/button[@aria-label=\"Record\"]" });
 
 // ai-studio-step-id: pwijafsp00
