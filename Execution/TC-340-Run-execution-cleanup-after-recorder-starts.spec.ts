@@ -69,7 +69,7 @@ await leapwork.step("Validate the failure status of 4th step", async () => {
 // ai-studio-step-id: pw1ciil360
 await leapwork.step("Click the Record button", async () => {
     // Click button "Record"
-    await page.getByRole('button', { name: 'Record' }).click();
+    await page.getByRole('button', { name: 'Record', exact: true }).click();
 }, { action: "click", relativeXpath: ".//div[2]/div[1]/div[1]/div/div/button[@aria-label=\"Record\"]" });
 
 // ai-studio-step-id: pwijafsp00
