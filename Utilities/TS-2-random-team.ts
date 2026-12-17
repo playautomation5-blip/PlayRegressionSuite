@@ -66,6 +66,7 @@ export const microsoftUsers = {
     "user_62": "rehinel267@agaexpress.com", //Nitik: TC-161 
     "user_64": "tolafe1571@goldvester.com", //Nitik: TC-162
     "reg_1": "ridel19884@goldvester.com", // TC-289 Context menu of a step
+    "reg_2":"diheca5706@playfine.com", //TC-234 Run execution cleanup after recorder starts
     "reg_3": "regression_kd_1@play-isolated-7f3c9a.invalid",  // TC-290 CRUD TC Status
     "reg_10": "havaho5188@boffweb.com", //TC-296 Display User Name as Owner and Fallback to Email When User Name Is Unavailable
     "reg_11": "wimaw80020@goldvester.com", // TC-304 Import playwright from file
