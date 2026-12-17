@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T06:11:34.118Z",
+  "generatedAt": "2026-12-17T06:42:34.047Z",
   "repo": {
     "connectorId": 19,
     "repoSlug": "playautomation5-blip/PlayRegressionSuite",
@@ -276,6 +276,13 @@
           "name": "MultiTab Execution Flow",
           "kind": "test-case",
           "repoPath": "Execution/TC-230-MultiTab-Execution-Flow.spec.ts"
+        },
+        {
+          "assetId": 20838,
+          "displayId": "TC-176",
+          "name": "Run execution cleanup after recorder starts",
+          "kind": "test-case",
+          "repoPath": "Execution/TC-176-Run-execution-cleanup-after-recorder-starts.spec.ts"
         },
         {
           "assetId": 23462,
@@ -1486,6 +1493,14 @@
       "displayId": "TC-157",
       "name": "Xpath execution",
       "repoPath": "Execution/TC-157-Xpath-execution.spec.ts",
+      "parentAssetId": 20432
+    },
+    {
+      "assetId": 20838,
+      "assetKind": "test-case",
+      "displayId": "TC-176",
+      "name": "Run execution cleanup after recorder starts",
+      "repoPath": "Execution/TC-176-Run-execution-cleanup-after-recorder-starts.spec.ts",
       "parentAssetId": 20432
     },
     {
